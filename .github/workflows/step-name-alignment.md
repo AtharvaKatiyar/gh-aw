@@ -79,6 +79,16 @@ Check your cache-memory to see:
 
 This ensures consistency across runs and avoids duplicate issues.
 
+Use a single cache file for this workflow, for example:
+- `/tmp/gh-aw/cache-memory/step-name-alignment/state.json`
+
+If the file is missing, treat it as a normal cold start (first run or expired cache):
+- Initialize an empty state object
+- Continue execution normally
+- **Do not call `missing_data` for a missing cache file**
+
+Only call `missing_data` with `data_type: "cache_memory"` and `reason: "cache_memory_miss"` when the cache file exists but is malformed/unreadable in a way that blocks this workflow from continuing safely.
+
 **Cache file structure:**
 ```json
 {
